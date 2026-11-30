@@ -32,6 +32,9 @@ jobs:
           rm -rf /tmp/x && mkdir /tmp/x
           unzip -q "$ZIP" -d /tmp/x
           rm -rf /tmp/x/__MACOSX
+          # si on a déposé le zip « DEPOT-… » (qui contient TALCO-PUBLIC.zip ou TALCO-SECRET.zip), on ouvre le zip à l'intérieur
+          INNER=$(find /tmp/x -maxdepth 3 -name 'TALCO-*.zip' | head -n 1)
+          if [ -n "$INNER" ]; then echo "Zip imbriqué : $INNER"; rm -rf /tmp/y && mkdir /tmp/y && unzip -q "$INNER" -d /tmp/y && rm -rf /tmp/x && mv /tmp/y /tmp/x; fi
           # contrôle : bon dépôt, aucun fichier privé (le dépôt n'est pas modifié si le contrôle échoue)
           (
           cd /tmp/x
