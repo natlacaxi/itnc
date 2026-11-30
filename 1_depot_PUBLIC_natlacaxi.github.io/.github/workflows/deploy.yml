@@ -1,0 +1,54 @@
+name: Déployer le zip sur GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Décompresser le zip
+        run: |
+          set -e
+          ZIP=$(ls -t *.zip 2>/dev/null | head -n 1)
+          [ -n "$ZIP" ] || { echo "::error::Aucun fichier .zip à la racine du dépôt"; exit 1; }
+          echo "Zip utilisé : $ZIP"
+          mkdir _site
+          unzip -q "$ZIP" -d _site
+          rm -rf _site/__MACOSX
+          find _site -name 'LISEZMOI*' -delete
+
+      - name: Contrôle du zip (bon dépôt, aucun fichier privé)
+        run: |
+          set -e
+          cd _site
+          if find . \( -name '*rules*.json' -o -name '*.rules' -o -name 'GUIDE_A_Z.txt' -o -name 'itn-*' -o -name 'database.rules.json' -o -name 'firestore.rules' \) | grep -q .; then
+            echo "::error::Le zip contient des fichiers privés (règles Firebase, guide, données). Publication refusée."; exit 1; fi
+          for d in exchange-3 cloud carte administration prog news player word time talcom; do test -f "$d/service.json" || test -f "$d/index.html" || { echo "::error::Ce zip n'est pas celui du dépôt PUBLIC natlacaxi.github.io (dossier $d manquant)."; exit 1; }; done
+          test -f index.html && test -f login.html || { echo "::error::Le portail (index.html, login.html) est absent du zip."; exit 1; }
+          if find . -name 'talco-garde.js' | grep -q .; then echo "::error::Ce zip contient des sites SECRETS : il va dans le dépôt secret, pas ici."; exit 1; fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
