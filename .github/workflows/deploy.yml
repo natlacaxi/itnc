@@ -23,14 +23,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Décompresser le zip dans le dépôt
+      - name: Décompresser le zip dans le dépôt (les fichiers apparaissent dans le dépôt)
         run: |
           set -e
           ZIP=$(ls -t *.zip 2>/dev/null | head -n 1 || true)
           if [ -z "$ZIP" ]; then echo "Aucun zip : le dépôt est publié tel quel."; exit 0; fi
+          echo "Zip utilisé : $ZIP"
           rm -rf /tmp/x && mkdir /tmp/x
           unzip -q "$ZIP" -d /tmp/x
           rm -rf /tmp/x/__MACOSX
+          # contrôle : bon dépôt, aucun fichier privé (le dépôt n'est pas modifié si le contrôle échoue)
+          (
+          cd /tmp/x
+          set -e
+          if find . \( -name '*rules*.json' -o -name '*.rules' -o -name 'GUIDE_A_Z.txt' -o -name 'itn-*' -o -name 'database.rules.json' -o -name 'firestore.rules' \) | grep -q .; then
+            echo "::error::Le zip contient des fichiers privés (règles Firebase, guide, données). Publication refusée."; exit 1; fi
+          for d in exchange-3 cloud carte administration prog news player word time talcom; do test -f "$d/service.json" || test -f "$d/index.html" || { echo "::error::Ce zip n'est pas celui du dépôt PUBLIC natlacaxi.github.io (dossier $d manquant)."; exit 1; }; done
+          test -f index.html && test -f login.html || { echo "::error::Le portail (index.html, login.html) est absent du zip."; exit 1; }
+          if find . -name 'talco-garde.js' | grep -q .; then echo "::error::Ce zip contient des sites SECRETS : il va dans le dépôt secret, pas ici."; exit 1; fi
+          )
+          # le dépôt devient exactement le contenu du zip (le zip lui-même est retiré)
           find . -mindepth 1 -maxdepth 1 ! -name '.git' ! -name '.github' -exec rm -rf {} +
           cp -a /tmp/x/. .
           git config user.name "github-actions[bot]"
@@ -39,7 +51,7 @@ jobs:
           git commit -m "Contenu du zip $ZIP" || echo "Aucun changement"
           git push
 
-      - name: Préparer le site
+      - name: Préparer le site (le dépôt, sans fichiers techniques)
         run: |
           set -e
           mkdir _site
@@ -47,8 +59,10 @@ jobs:
           test -f _site/index.html || { echo "::error::index.html introuvable"; exit 1; }
 
       - uses: actions/configure-pages@v5
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
       - id: deployment
         uses: actions/deploy-pages@v4
