@@ -1,4 +1,0 @@
-LOGIN COMMUN — TalcoMap (depot "carte" -> https://natlacaxi.github.io/carte/)
-index.html identique aux autres services ; seuls service.json, icones, manifest et legal.html different.
-Voir exchange-3-login/LISEZMOI.txt pour le fonctionnement. Guide complet : firebase-prive.zip > GUIDE_A_Z.txt (section 11).
-legal.html est repris d'Exchange avec le nom TalcoMap : a relire (TalcoMap a aussi ses mentions dans l'appli).

@@ -1,9 +1,0 @@
-TalcoITN-3 — portail (racine du depot GitHub : index.html, login.html, favicons, manifest, dark/ light/ gray/)
-
-Les regles Firebase, les donnees a importer et la procedure de reinitialisation sont dans firebase-prive.zip (PAS sur GitHub).
-
-Modules (depots separes, sur https://natlacaxi.github.io/) :
-  exchange-3/ ..... login commun Exchange (zip exchange-3-login) ; il ouvre l'interface secrete (zip exchange-interface)
-  administration/ . TalcoAdministration (zip administration)
-
-Rappel : Authentication > Domaines autorises : natlacaxi.github.io (itn-2, itn-3) + le domaine talcoitn-... (itn-3).

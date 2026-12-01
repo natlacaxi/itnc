@@ -1,0 +1,120 @@
+:root {
+      --bg: #070a12;
+      --card: #0c1220;
+      --line: rgba(255, 255, 255, .1);
+      --tx: #eef2fa;
+      --mut: #8593ab;
+      --cy: #22d3ee;
+      --vi: #8b5cf6;
+      --ok: #34d399;
+      --bad: #f87171
+    }
+*,
+    *::before,
+    *::after {
+      box-sizing: border-box
+    }
+body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--tx);
+      font: 500 15px/1.5 "Plus Jakarta Sans", system-ui, sans-serif;
+      display: flex;
+      flex-direction: column
+    }
+body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(60vmax 40vmax at 85% -10%, rgba(139, 92, 246, .22), transparent 60%), radial-gradient(50vmax 40vmax at -10% 110%, rgba(34, 211, 238, .13), transparent 60%)
+    }
+#prov {
+      background: rgba(245, 158, 11, .14);
+      border-bottom: 1px solid rgba(245, 158, 11, .35);
+      color: #fbbf24;
+      text-align: center;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 7px 14px
+    }
+main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px
+    }
+.card {
+      width: min(460px, 100%);
+      background: rgba(12, 18, 32, .85);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 26px 24px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .5);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px)
+    }
+.brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -.01em;
+      margin-bottom: 4px
+    }
+.brand i {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: url(../favicon-96.png) center/cover no-repeat, linear-gradient(145deg, #7c5cff, #ff5fa8);
+      box-shadow: 0 4px 12px rgba(124, 92, 255, .45)
+    }
+.sub {
+      color: var(--mut);
+      margin: 0 0 18px;
+      font-size: 14px
+    }
+.tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 4px;
+      margin-bottom: 18px
+    }
+.tabs button {
+      border: 0;
+      background: none;
+      color: var(--mut);
+      font: 700 14px "Plus Jakarta Sans", sans-serif;
+      padding: 9px;
+      border-radius: 10px;
+      cursor: pointer
+    }
+.tabs button.on {
+      background: linear-gradient(135deg, var(--cy), var(--vi));
+      color: #06090e
+    }
+form {
+      display: none;
+      gap: 12px
+    }
+form.on {
+      display: grid
+    }
+.two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+label {
+      display: grid;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 13px
+    }

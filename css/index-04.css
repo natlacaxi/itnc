@@ -1,0 +1,125 @@
+.ic {
+      position: relative;
+      width: 70px;
+      height: 70px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 10px 22px rgba(0, 0, 0, .4)
+    }
+.ic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+.ic b {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2.5px dashed rgba(255, 255, 255, .9);
+      display: grid;
+      place-items: center;
+      font: 700 25px "Space Grotesk", sans-serif;
+      color: #fff
+    }
+.ic b.em {
+      border: 0;
+      font-size: 34px
+    }
+.m h3 {
+      margin: 0 0 8px;
+      font: 700 23px "Space Grotesk", sans-serif;
+      letter-spacing: -.02em
+    }
+.m p {
+      margin: 0;
+      color: #8794ad;
+      font-size: 15.5px;
+      line-height: 1.5
+    }
+.more {
+      border-style: dashed;
+      text-align: center;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: 10px;
+      cursor: default;
+      background: rgba(10, 16, 32, .5)
+    }
+.more:hover {
+      transform: none;
+      border-color: var(--line);
+      box-shadow: none
+    }
+.more b {
+      color: var(--cy);
+      font: 700 23px "Space Grotesk", sans-serif
+    }
+.more span {
+      color: #8794ad;
+      font-size: 15px;
+      max-width: 240px
+    }
+.plus {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: rgba(34, 211, 238, .12);
+      color: var(--cy);
+      display: grid;
+      place-items: center;
+      font-size: 30px
+    }
+.none {
+      display: none;
+      text-align: center;
+      color: var(--mut);
+      padding: 30px 0
+    }
+footer {
+      border-top: 1px solid var(--line);
+      padding: 22px 0;
+      color: var(--mut);
+      font-size: 13px;
+      text-align: center
+    }
+#frame {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      border: 0;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .7s
+    }
+#frame.on {
+      opacity: 1;
+      pointer-events: auto
+    }
+#back {
+      position: fixed;
+      z-index: 45;
+      top: calc(env(safe-area-inset-top, 0px) + 10px);
+      left: 10px;
+      display: none;
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, .65);
+      color: #fff;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 600;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      backdrop-filter: blur(10px)
+    }
+#back.on {
+      display: block
+    }

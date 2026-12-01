@@ -1,0 +1,28 @@
+:root{color-scheme:light dark;--bg:#f1f5f9;--card:#fff;--tx:#0f172a;--mu:#64748b;--bd:#e2e8f0;--ac:#475569;--rd:#dc2626;--ok:#16a34a}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#131c2e;--tx:#e2e8f0;--mu:#94a3b8;--bd:#24304a;--ac:#94a3b8;--rd:#f87171;--ok:#4ade80}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+main{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:.2em 0}
+h2{font-size:1.1rem;margin:0 0 .6em}
+.sub{color:var(--mu);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:0 0 16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
+button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+button.d{color:var(--rd);border-color:var(--rd)}
+button:disabled{opacity:.4;cursor:default}
+.list{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.u{border:1px solid var(--bd);border-radius:12px;padding:10px;display:flex;gap:8px;justify-content:space-between;align-items:center}
+.u b{display:block}
+.u small{color:var(--mu);word-break:break-all}
+.tag{font-size:.7rem;background:var(--ok);color:#fff;border-radius:6px;padding:1px 6px;margin-left:6px}
+textarea,select,.tx{font:inherit;font-size:16px;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px;width:100%}
+.opt{display:flex;gap:8px;align-items:center;font-weight:600;min-height:44px}
+.opt input{width:22px;height:22px}
+.svr{border:1px solid var(--bd);border-radius:12px;padding:12px;display:grid;gap:8px}
+#log{font:13px/1.4 ui-monospace,Menlo,monospace;white-space:pre-wrap;color:var(--mu);max-height:200px;overflow:auto}
+#msg{padding:30px 10px;text-align:center}
+.hidden{display:none}

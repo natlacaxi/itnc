@@ -1,0 +1,6 @@
+Outils (non publies sur le site) :
+ verifier.py        Python : controle le depot et affiche tous les elements (execute par la publication)
+ empreintes.c       C      : empreinte CRC32 de chaque fichier (compile et execute par la publication)
+ ListeFichiers.kt   Kotlin : liste les fichiers par extension (fourni, NON execute par la publication)
+ split_inline.js    JS     : decoupe le CSS/JS integre en petits fichiers (acorn + postcss requis)
+ check_split.js     JS     : compare une page avant/apres decoupage (playwright requis)

@@ -1,0 +1,152 @@
+:focus-visible {
+      outline: 2px solid var(--cy);
+      outline-offset: 2px
+    }
+html {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(124, 92, 255, .55) transparent
+    }
+::-webkit-scrollbar {
+      width: 8px;
+      height: 8px
+    }
+::-webkit-scrollbar-thumb {
+      background: linear-gradient(#7c5cff, #ff5fa8);
+      border-radius: 99px;
+      border: 2px solid transparent;
+      background-clip: padding-box
+    }
+::-webkit-scrollbar-track {
+      background: transparent
+    }
+@media(prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition-duration: .01s !important
+      }
+    }
+@media(max-width:640px) {
+      .tag {
+        display: none
+      }
+
+      .search {
+        order: 3;
+        flex: 1 1 100%;
+        max-width: none;
+        margin: 0
+      }
+
+      .search+.cta,
+      .search+.me,
+      .cta,
+      .me {
+        margin-left: auto
+      }
+
+      .stats {
+        gap: 10px
+      }
+
+      .st {
+        flex: 1 1 140px;
+        min-width: 0;
+        padding: 10px 14px
+      }
+
+      .grid {
+        gap: 14px;
+        padding-bottom: 40px
+      }
+
+      .m {
+        min-height: 0;
+        padding: 22px 20px 20px;
+        border-radius: 22px;
+        display: grid;
+        grid-template-columns: 62px 1fr;
+        column-gap: 16px;
+        align-items: center
+      }
+
+      .m .n {
+        top: 14px;
+        right: 18px
+      }
+
+      .ic {
+        width: 62px;
+        height: 62px;
+        border-radius: 18px;
+        margin: 0;
+        grid-row: span 2
+      }
+
+      .ic b {
+        width: 40px;
+        height: 40px;
+        font-size: 22px
+      }
+
+      .m h3 {
+        font-size: 20px;
+        margin: 0 0 4px
+      }
+
+      .m p {
+        font-size: 14px
+      }
+
+      .more {
+        grid-template-columns: 1fr;
+        text-align: center
+      }
+    }
+@media(min-width:641px) and (max-width:1023px) {
+      .grid {
+        gap: 18px
+      }
+
+      .m {
+        min-height: 210px;
+        padding: 26px 24px
+      }
+    }
+@media(min-width:1800px) {
+      .wrap {
+        max-width: 1680px
+      }
+
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr))
+      }
+    }
+@media(max-height:480px) and (orientation:landscape) {
+      header {
+        position: static
+      }
+
+      .hero {
+        padding-top: 16px
+      }
+    }
+@media(pointer:coarse) {
+      .av {
+        width: 44px;
+        height: 44px
+      }
+
+      .cta {
+        padding: 11px 18px
+      }
+
+      #back {
+        padding: 11px 16px
+      }
+    }
+@media(hover:none) {
+      .m:hover {
+        transform: none;
+        box-shadow: none
+      }
+    }

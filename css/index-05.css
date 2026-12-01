@@ -1,0 +1,132 @@
+#toast {
+      position: fixed;
+      z-index: 70;
+      left: 50%;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
+      transform: translate(-50%, 20px);
+      background: var(--card);
+      border: 1px solid rgba(245, 158, 11, .4);
+      color: #fbbf24;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s, transform .3s;
+      max-width: calc(100vw - 32px);
+      text-align: center
+    }
+#toast.on {
+      opacity: 1;
+      transform: translate(-50%, 0)
+    }
+/* Panneau de personnalisation */
+.ov {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, .6);
+      display: none;
+      place-items: center;
+      padding: 16px
+    }
+.ov.on {
+      display: grid
+    }
+.pan {
+      width: min(460px, 100%);
+      max-height: 92vh;
+      overflow: auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px 20px 16px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .6)
+    }
+.pan h3 {
+      margin: 0 0 4px;
+      font: 700 22px "Space Grotesk", sans-serif
+    }
+.pan .sub {
+      color: var(--mut);
+      font-size: 13px;
+      margin: 0 0 6px
+    }
+.row {
+      margin: 16px 0
+    }
+.row label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 13.5px;
+      margin-bottom: 8px
+    }
+.row label span {
+      color: var(--mut);
+      font-weight: 500
+    }
+.row input[type=range] {
+      width: 100%;
+      accent-color: var(--cy)
+    }
+.row input[type=color] {
+      width: 100%;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: transparent;
+      padding: 2px;
+      cursor: pointer
+    }
+.btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+.b2 {
+      flex: 1;
+      background: rgba(255, 255, 255, .06);
+      color: var(--tx);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font: 600 13px "Plus Jakarta Sans", sans-serif;
+      cursor: pointer;
+      text-align: center
+    }
+.b2.pri {
+      background: linear-gradient(135deg, var(--cy), var(--vi));
+      color: #06090e;
+      border: 0
+    }
+#ord {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+      max-height: 220px;
+      overflow: auto
+    }
+#ord li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 14px
+    }
+#ord button {
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--tx);
+      width: 32px;
+      height: 28px;
+      cursor: pointer;
+      margin-left: 4px
+    }

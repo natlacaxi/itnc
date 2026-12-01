@@ -1,0 +1,38 @@
+{
+ "kind": "public",
+ "dossiers": [
+  "exchange-3",
+  "cloud",
+  "carte",
+  "administration",
+  "prog",
+  "news",
+  "player",
+  "word",
+  "time",
+  "talcom"
+ ],
+ "fichiers": [
+  "index.html",
+  "login.html",
+  "exchange-3/index.html",
+  "cloud/index.html",
+  "carte/index.html",
+  "administration/index.html",
+  "prog/index.html",
+  "news/index.html",
+  "player/index.html",
+  "word/index.html",
+  "time/index.html",
+  "talcom/index.html",
+  "exchange-3/service.json",
+  "cloud/service.json",
+  "carte/service.json",
+  "prog/service.json",
+  "news/service.json",
+  "player/service.json",
+  "word/service.json",
+  "time/service.json",
+  "talcom/service.json"
+ ]
+}

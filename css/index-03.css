@@ -1,0 +1,111 @@
+.dots i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #475569;
+      transition: background .4s, box-shadow .4s
+    }
+.dots i.up {
+      background: var(--ok);
+      box-shadow: 0 0 8px var(--ok)
+    }
+.sec {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      padding: 22px 0 14px;
+      margin-bottom: 22px
+    }
+.sec h2 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0;
+      font: 700 clamp(22px, 3.4vw, 30px) "Space Grotesk", sans-serif;
+      letter-spacing: -.02em
+    }
+.sec h2 svg {
+      width: 30px;
+      height: 30px;
+      color: #9fb0d0;
+      flex: none
+    }
+.sec p {
+      margin: 6px 0 0;
+      color: #8794ad;
+      font-size: clamp(14px, 2vw, 16px)
+    }
+.tag {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 13px;
+      color: var(--mut);
+      white-space: nowrap
+    }
+.tag::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok)
+    }
+.grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr));
+      gap: 22px;
+      padding-bottom: 64px
+    }
+.m {
+      position: relative;
+      text-align: left;
+      min-height: 236px;
+      background: linear-gradient(160deg, rgba(13, 20, 36, var(--op)), rgba(10, 15, 28, var(--op)));
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+      border: 1px solid rgba(120, 140, 190, .16);
+      border-radius: 26px;
+      padding: 30px 30px 26px;
+      color: var(--tx);
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform .25s, border-color .25s, box-shadow .25s
+    }
+.m:hover {
+      transform: translateY(-3px);
+      border-color: color-mix(in srgb, var(--cy) 45%, transparent);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, .4)
+    }
+.m:active {
+      transform: scale(.98)
+    }
+.m.soon .ic {
+      filter: grayscale(.55);
+      opacity: .75
+    }
+.m h3 small {
+      font: 700 10.5px "Plus Jakarta Sans", sans-serif;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, .4);
+      border-radius: 999px;
+      padding: 2px 8px;
+      margin-left: 8px;
+      vertical-align: middle;
+      white-space: nowrap
+    }
+.m .n {
+      position: absolute;
+      top: 22px;
+      right: 26px;
+      font: 700 12.5px "Space Grotesk", sans-serif;
+      letter-spacing: .14em;
+      color: #7d8aa6
+    }

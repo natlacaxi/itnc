@@ -1,0 +1,86 @@
+input {
+      width: 100%;
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: var(--tx);
+      font: 500 15px "Plus Jakarta Sans", sans-serif;
+      outline: 0;
+      transition: border-color .2s, box-shadow .2s
+    }
+input:focus {
+      border-color: var(--cy);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, .15)
+    }
+.go {
+      margin-top: 4px;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px;
+      background: linear-gradient(135deg, var(--cy), var(--vi));
+      color: #06090e;
+      font: 800 15px "Plus Jakarta Sans", sans-serif;
+      cursor: pointer
+    }
+.go:disabled {
+      opacity: .55;
+      cursor: wait
+    }
+.lnk {
+      background: none;
+      border: 0;
+      color: var(--cy);
+      font: 600 13px "Plus Jakarta Sans", sans-serif;
+      cursor: pointer;
+      padding: 0;
+      justify-self: start
+    }
+#msg {
+      display: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 14px
+    }
+#msg.bad {
+      background: rgba(248, 113, 113, .1);
+      border: 1px solid rgba(248, 113, 113, .35);
+      color: var(--bad)
+    }
+#msg.ok {
+      background: rgba(52, 211, 153, .1);
+      border: 1px solid rgba(52, 211, 153, .35);
+      color: var(--ok)
+    }
+#resend {
+      display: none;
+      margin: -6px 0 14px
+    }
+.back {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      color: var(--mut);
+      font-size: 13px;
+      text-decoration: none
+    }
+.hint {
+      color: var(--mut);
+      font-size: 12px;
+      font-weight: 500
+    }
+:focus-visible {
+      outline: 2px solid var(--cy);
+      outline-offset: 2px
+    }
+@media(max-width:480px) {
+      .two {
+        grid-template-columns: 1fr
+      }
+
+      .card {
+        padding: 22px 18px
+      }
+    }

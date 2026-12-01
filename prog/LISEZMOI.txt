@@ -1,3 +1,0 @@
-LOGIN COMMUN — TalcoProg (depot "prog" -> https://natlacaxi.github.io/prog/)
-index.html est identique dans les 9 logins ; seuls service.json, icones (celles du vrai site), manifest et legal.html different.
-Guide complet : firebase-prive.zip > GUIDE_A_Z.txt (section 14 : services sur itn-6).
